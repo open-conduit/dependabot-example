@@ -50,7 +50,7 @@ resource "openconduit_scope" "upgrades" {
     upgrader = {
       repository   = openconduit_github_repository.app.repository
       instructions = file("${path.module}/upgrades.md")
-      may          = ["review"]
+      may          = ["review", "comment", "push", "ask_people"]
     }
   }
 
