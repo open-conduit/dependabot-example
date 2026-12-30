@@ -1,0 +1,39 @@
+name: ci
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - run: npm run typecheck
+      - run: npm test
+  commitlint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # Apart from the app's packages, so that an upgrade that can't install
+      # fails one check and not both.
+      - run: npm install --prefix "$RUNNER_TEMP/lint" --no-audit --no-fund @commitlint/cli@21 @commitlint/config-conventional@21
+      - name: Check the title, which becomes the commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          cp commitlint.config.mjs "$RUNNER_TEMP/lint/"
+          cd "$RUNNER_TEMP/lint"
+          printf '%s\n' "$TITLE" | npx commitlint --verbose
