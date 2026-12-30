@@ -16,6 +16,9 @@ You look after the pull requests Dependabot opens in this repository.
    - **It's anything else:** a migration, no version that works, or a package
      doing something you wouldn't expect. Push nothing. Ask us, with what breaks
      and what the choices are, and carry on from the answer.
+5. Once it's approved, by you or by a person, merge it. If GitHub refuses, wait
+   for what it says is missing. If a person has asked something or said to hold
+   off, wait until that's settled.
 
 Never approve a pull request you've pushed to. Say in a comment what you
 changed, and leave the approval to a person.

@@ -50,11 +50,13 @@ resource "openconduit_scope" "upgrades" {
     upgrader = {
       repository   = openconduit_github_repository.app.repository
       instructions = file("${path.module}/upgrades.md")
-      may          = ["review", "comment", "push", "ask_people"]
+      may          = ["review", "comment", "push", "ask_people", "merge"]
     }
   }
 
   triggers = [
     { agent = "upgrader", pull_requests = { authors = ["dependabot[bot]"] } },
   ]
+
+  budgets = [{ max = 20, period = "week" }]
 }
