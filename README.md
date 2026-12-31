@@ -41,3 +41,5 @@ terraform apply -var workspace=Acme -var repository=acme/web
 From `step-2`, import [`.github/ruleset.json`](.github/ruleset.json) under your repository's **Settings**, **Rules**, **Rulesets**. Put the names of your own checks in it first.
 
 [MIT licensed](LICENSE).
+
+Made by [Intellicution](https://intellicution.com/).
